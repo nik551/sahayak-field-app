@@ -1,0 +1,3 @@
+/* Google Fonts: Geist, Geist Mono, Instrument Serif, Noto Sans Kannada, Noto Sans Devanagari.
+   For the offline PWA, self-host these with @fontsource packages instead (see apps/field/CLAUDE.md). */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap");

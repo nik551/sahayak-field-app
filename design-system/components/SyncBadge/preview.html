@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../../packages/ui/src/styles/fonts.css"><link rel="stylesheet" href="../../../packages/ui/src/styles/tokens.css"><link rel="stylesheet" href="../../../packages/ui/src/styles/components.css"><meta charset="utf-8"><title>Sync badge</title></head>
+<body>
+<div style="padding:16px;display:flex;gap:24px;align-items:flex-start">
+  <div class="sh-col" data-theme="light" style="padding:16px;background:var(--bg-canvas);border-radius:16px;border:1px solid var(--line)">
+    <span class="sh-sync sh-sync-queued"><i></i>Saved on phone</span>
+    <span class="sh-sync sh-sync-sending"><i></i>Sending 1 of 3</span>
+    <span class="sh-sync sh-sync-synced"><i></i>Sent · 18:53</span>
+    <span class="sh-sync sh-sync-failed"><i></i>Couldn't send · retry</span>
+  </div>
+  <div class="sh-phone" data-theme="light" style="gap:12px">
+    <div class="sh-phone-top"><span style="font-size:17px;font-weight:600">Outbox</span><span class="sh-sync sh-sync-queued"><i></i>Offline</span></div>
+    <div class="sh-outbox">
+      <div class="sh-outbox-row"><span class="sh-sw" style="background:var(--ink-faint)"></span><span class="ttl">Underpass flooded</span><span class="meta">0:11 · 42 KB</span></div>
+      <div class="sh-outbox-row"><span class="sh-sw" style="background:var(--ink-faint)"></span><span class="ttl">Drain overflowing</span><span class="meta">0:08 · 31 KB</span></div>
+      <div class="sh-outbox-row"><span class="sh-sw" style="background:var(--resolved)"></span><span class="ttl">Tree on road</span><span class="meta">Sent</span></div>
+    </div>
+    <div class="sh-rec-hint" style="text-align:left;align-self:stretch">2 reports will send on their own when you're back online.</div>
+  </div>
+</div>
+</body></html>

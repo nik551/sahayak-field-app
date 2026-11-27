@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../../packages/ui/src/styles/fonts.css"><link rel="stylesheet" href="../../../packages/ui/src/styles/tokens.css"><link rel="stylesheet" href="../../../packages/ui/src/styles/components.css"><meta charset="utf-8"><title>Agent panel</title></head>
+<body>
+<div style="padding:16px">
+  <div class="sh-agent" aria-label="Agent">
+    <div class="sh-agent-head">Sahayak agent <span class="model">sarvam-105b</span><span class="sh-spacer"></span><button class="sh-btn sh-btn-ghost" style="height:26px">Stop</button></div>
+    <div class="sh-msg">Make this week's flood report for Hebbal and Yelahanka and draft a Kannada alert for field teams.</div>
+    <div class="sh-plan"><span>Plan</span><span>4 steps</span></div>
+    <ul class="sh-steps">
+      <li class="sh-step"><span class="ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span><span><span class="tool">query_reports</span>Flooding, wards 3 and 7, last 7 days</span><span class="ms">142 ms</span></li>
+      <li class="sh-step"><span class="ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span><span><span class="tool">ward_stats</span>Daily counts and response times</span><span class="ms">88 ms</span></li>
+      <li class="sh-step"><span class="ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span><span><span class="tool">run_python</span>Charts and PDF in the sandbox</span><span class="ms">6.1 s</span></li>
+      <li class="sh-step is-running"><span class="ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg></span><span><span class="tool">speak_text</span>Kannada alert with Bulbul</span><span class="ms">…</span></li>
+    </ul>
+    <div class="sh-answer">Hebbal had 31 flooding reports this week, most between 18:00 and 21:00 on Tuesday. The underpass flooded three times. Report and alert below.</div>
+    <div class="sh-artifacts">
+      <div class="sh-artifact"><span class="sh-file sh-file-pdf">PDF</span>hebbal-yelahanka-flood-wk47.pdf<span class="sz">212 KB</span></div>
+      <div class="sh-artifact"><span class="sh-file sh-file-mp3">MP3</span>alert-kn.mp3<span class="sz">38 KB</span></div>
+    </div>
+    <div class="sh-agent-foot"><span>turn 7f3a</span><span>seq 31</span><span>4.8k tokens</span><span>first token 640 ms</span></div>
+  </div>
+</div>
+</body></html>

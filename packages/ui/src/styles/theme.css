@@ -1,0 +1,59 @@
+/* Sahayak Tailwind v4 theme.
+   Import this ONE file from each app's main CSS:  @import "@sahayak/ui/styles/theme.css";
+   It maps design tokens (tokens.css) to Tailwind utilities, e.g. bg-surface, text-muted, border-line, text-saffron.
+
+   Why "@theme inline" for colours and shadows: token values change per theme ([data-theme="light"]).
+   Inline makes each utility read the token directly (bg-surface -> var(--bg-surface)), so it follows the theme
+   of whatever subtree it is in.
+
+   Fonts are NOT imported here (a remote @import must come first in a stylesheet). Load them in each app's
+   index.html with the <link> in fonts.css, or self-host with @fontsource for offline (field app). */
+
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./components.css";
+
+/* field: variant for the Field theme, e.g. field:text-lg */
+@custom-variant field (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-sunken: var(--bg-sunken);
+  --color-surface: var(--bg-surface);
+  --color-raised: var(--bg-raised);
+  --color-map: var(--map-ground);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-faint: var(--ink-faint);
+  --color-saffron: var(--saffron);
+  --color-on-saffron: var(--on-saffron);
+  --color-saffron-soft: var(--saffron-soft);
+  --color-critical: var(--sev-critical);
+  --color-medium: var(--sev-medium);
+  --color-resolved: var(--resolved);
+  --color-assigned: var(--assigned);
+  --color-critical-soft: var(--critical-soft);
+  --color-medium-soft: var(--medium-soft);
+  --color-resolved-soft: var(--resolved-soft);
+  --color-assigned-soft: var(--assigned-soft);
+
+  --shadow-float: var(--shadow-pop);
+  --shadow-rise: var(--shadow-sheet);
+}
+
+@theme {
+  /* Fonts are literal stacks (same values as tokens.json) */
+  --font-sans: Geist, "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --font-display: "Instrument Serif", Georgia, serif;
+
+  /* 4px grid: p-4 = 16px, gap-3 = 12px */
+  --spacing: 4px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}

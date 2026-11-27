@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="stylesheet" href="../../../packages/ui/src/styles/fonts.css"><link rel="stylesheet" href="../../../packages/ui/src/styles/tokens.css"><link rel="stylesheet" href="../../../packages/ui/src/styles/components.css">
+<meta charset="utf-8">
+<title>Sahayak</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg-canvas); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .saffron { fill:var(--saffron); }
+  .teal { fill:var(--resolved); }
+  .blue { fill:var(--assigned); }
+  .amber { fill:var(--sev-medium); }
+  .dot { fill:var(--ink-faint); }
+  .slab { rx:var(--radius-md); }
+  .tile { rx:var(--radius-lg); }
+  .pill { rx:8px; }
+  .words { position:absolute; left:var(--space-12); bottom:var(--space-12); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-weight:400; font-size:112px; line-height:.92; letter-spacing:-.01em; color:var(--ink); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      saffron 168x248 slab bled off the top (the one accent, largest) · resolved 120x112 tile · assigned 176x80 bled off the right edge · sev-medium 64x16 pill (it only ever means a severity, so it stays small): about a third of 960x288
+  arrangement one tall saffron slab with satellites, every bottom on one line (y 232), gutters space-4
+  pattern     a dot grid at the space-6 pitch, from "precise, technical, mono": the map's coordinate grid that the status strip reads from
+  scales      gutters space-4, dot pitch space-6, slab corners radius-md, tile radius-lg, pill rx half its 16px height
+-->
+<rect class="saffron slab" x="0" y="-16" width="168" height="248" rx="10"/>
+<circle class="dot" cx="200" cy="24" r="2"/>
+<circle class="dot" cx="224" cy="24" r="2"/>
+<circle class="dot" cx="248" cy="24" r="2"/>
+<circle class="dot" cx="272" cy="24" r="2"/>
+<circle class="dot" cx="296" cy="24" r="2"/>
+<circle class="dot" cx="320" cy="24" r="2"/>
+<circle class="dot" cx="344" cy="24" r="2"/>
+<circle class="dot" cx="368" cy="24" r="2"/>
+<circle class="dot" cx="392" cy="24" r="2"/>
+<circle class="dot" cx="416" cy="24" r="2"/>
+<circle class="dot" cx="440" cy="24" r="2"/>
+<circle class="dot" cx="200" cy="48" r="2"/>
+<circle class="dot" cx="224" cy="48" r="2"/>
+<circle class="dot" cx="248" cy="48" r="2"/>
+<circle class="dot" cx="272" cy="48" r="2"/>
+<circle class="dot" cx="296" cy="48" r="2"/>
+<circle class="dot" cx="320" cy="48" r="2"/>
+<circle class="dot" cx="344" cy="48" r="2"/>
+<circle class="dot" cx="368" cy="48" r="2"/>
+<circle class="dot" cx="392" cy="48" r="2"/>
+<circle class="dot" cx="416" cy="48" r="2"/>
+<circle class="dot" cx="440" cy="48" r="2"/>
+<circle class="dot" cx="200" cy="72" r="2"/>
+<circle class="dot" cx="224" cy="72" r="2"/>
+<circle class="dot" cx="248" cy="72" r="2"/>
+<circle class="dot" cx="272" cy="72" r="2"/>
+<circle class="dot" cx="296" cy="72" r="2"/>
+<circle class="dot" cx="320" cy="72" r="2"/>
+<circle class="dot" cx="344" cy="72" r="2"/>
+<circle class="dot" cx="368" cy="72" r="2"/>
+<circle class="dot" cx="392" cy="72" r="2"/>
+<circle class="dot" cx="416" cy="72" r="2"/>
+<circle class="dot" cx="440" cy="72" r="2"/>
+<circle class="dot" cx="200" cy="96" r="2"/>
+<circle class="dot" cx="224" cy="96" r="2"/>
+<circle class="dot" cx="248" cy="96" r="2"/>
+<circle class="dot" cx="272" cy="96" r="2"/>
+<circle class="dot" cx="296" cy="96" r="2"/>
+<circle class="dot" cx="320" cy="96" r="2"/>
+<circle class="dot" cx="344" cy="96" r="2"/>
+<circle class="dot" cx="368" cy="96" r="2"/>
+<circle class="dot" cx="392" cy="96" r="2"/>
+<circle class="dot" cx="416" cy="96" r="2"/>
+<circle class="dot" cx="440" cy="96" r="2"/>
+<rect class="teal tile" x="184" y="120" width="120" height="112" rx="16"/>
+<rect class="amber pill" x="320" y="120" width="64" height="16" rx="8"/>
+<rect class="blue slab" x="320" y="152" width="176" height="80" rx="10"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Sahayak</h1>
+<p class="tag">Field reports in any language, on one live map.</p>
+</div>
+</div>
+</body>
+</html>

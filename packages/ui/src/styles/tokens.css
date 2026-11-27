@@ -1,0 +1,93 @@
+/* Sahayak tokens — generated from tokens.json by scripts/gen_tokens.py. Do not edit by hand. */
+:root, [data-theme="dark"] {
+  --bg-canvas: #0b0f14;
+  --bg-sunken: #070a0e;
+  --bg-surface: #11161d;
+  --bg-raised: #18202a;
+  --map-ground: #0e141b;
+  --line: #1f2933;
+  --line-strong: #2c3947;
+  --ink: #e8edf2;
+  --ink-muted: #a3afbb;
+  --ink-faint: #7d8a97;
+  --saffron: #ff8a3d;
+  --on-saffron: #1a0e05;
+  --saffron-soft: rgba(255,138,61,0.14);
+  --saffron-softer: rgba(255,138,61,0.07);
+  --saffron-line: rgba(255,138,61,0.45);
+  --focus: var(--saffron);
+  --sev-critical: #ff6b6b;
+  --sev-medium: #f2c14e;
+  --resolved: #3dd6b5;
+  --assigned: #7aa7ff;
+  --critical-soft: rgba(255,107,107,0.14);
+  --medium-soft: rgba(242,193,78,0.14);
+  --resolved-soft: rgba(61,214,181,0.13);
+  --assigned-soft: rgba(122,167,255,0.14);
+  --shadow-pop: 0 12px 32px rgba(0,0,0,0.45);
+  --shadow-sheet: 0 -12px 32px rgba(0,0,0,0.5);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f4f2ed;
+  --bg-sunken: #e9e6df;
+  --bg-surface: #ffffff;
+  --bg-raised: #f7f6f2;
+  --map-ground: #ebe8e0;
+  --line: #e4e0d7;
+  --line-strong: #cdc7bb;
+  --ink: #14181d;
+  --ink-muted: #4a5560;
+  --ink-faint: #5f6a75;
+  --saffron: #c2410c;
+  --on-saffron: #ffffff;
+  --saffron-soft: rgba(194,65,12,0.10);
+  --saffron-softer: rgba(194,65,12,0.05);
+  --saffron-line: rgba(194,65,12,0.40);
+  --sev-critical: #c81e1e;
+  --sev-medium: #a15c00;
+  --resolved: #0f766e;
+  --assigned: #1d5fd1;
+  --critical-soft: rgba(200,30,30,0.09);
+  --medium-soft: rgba(161,92,0,0.10);
+  --resolved-soft: rgba(15,118,110,0.09);
+  --assigned-soft: rgba(29,95,209,0.09);
+  --shadow-pop: 0 12px 32px rgba(20,24,29,0.12);
+  --shadow-sheet: 0 -8px 24px rgba(20,24,29,0.10);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --size-strip: 28px;
+  --size-control: 32px;
+  --size-row: 36px;
+  --size-touch: 48px;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: Geist, "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+
+.text-display-xl { font-family: var(--font-display); font-size: 64px; line-height: 60px; font-weight: 400; letter-spacing: -0.01em; }
+.text-display-l { font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 400; }
+.text-title-l { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; }
+.text-title { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 600; }
+.text-body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.text-body-s { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 400; }
+.text-label { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+.text-field-title { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 600; }
+.text-field-body { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 400; }
+.text-field-kn { font-family: var(--font-sans); font-size: 17px; line-height: 28px; font-weight: 400; }
+.text-data-l { font-family: var(--font-mono); font-size: 24px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.text-data { font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.text-caps { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; text-transform: uppercase; }
