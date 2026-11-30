@@ -11,7 +11,8 @@
 
 @import "tailwindcss";
 @import "./tokens.css";
-@import "./components.css";
+/* In the `components` layer so Tailwind utilities (utilities layer) can override them, e.g. <Button className="w-full"> */
+@import "./components.css" layer(components);
 
 /* field: variant for the Field theme, e.g. field:text-lg */
 @custom-variant field (&:where([data-theme="light"], [data-theme="light"] *));

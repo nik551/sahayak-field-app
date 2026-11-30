@@ -6,15 +6,17 @@ body { margin: 0; font-family: var(--font-sans); font-size: 14px; line-height: 2
 .sh-ic { width: 16px; height: 16px; flex: none; }
 
 /* Button */
-.sh-btn { font: inherit; font-size: 13px; font-weight: 500; height: var(--size-control); padding: 0 var(--space-3); display: inline-flex; align-items: center; gap: var(--space-2); border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--bg-raised); color: var(--ink); cursor: pointer; }
-.sh-btn:hover { border-color: var(--ink-faint); }
-.sh-btn:focus-visible, .sh-chip:focus-visible, .sh-play:focus-visible, .sh-rec:focus-visible, .sh-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sh-btn { font: inherit; font-size: 13px; font-weight: 500; height: var(--size-control); padding: 0 var(--space-3); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--bg-raised); color: var(--ink); cursor: pointer; transition: border-color 120ms ease-out, filter 120ms ease-out; }
+.sh-btn:hover:not([disabled]) { border-color: var(--ink-faint); }
+.sh-btn:focus-visible, .sh-sync:focus-visible, .sh-seg button:focus-visible, .sh-chip:focus-visible, .sh-play:focus-visible, .sh-rec:focus-visible, .sh-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .sh-btn-primary { background: var(--saffron); border-color: var(--saffron); color: var(--on-saffron); }
-.sh-btn-primary:hover { border-color: var(--saffron); filter: brightness(1.06); }
+.sh-btn-primary:hover:not([disabled]) { border-color: var(--saffron); filter: brightness(1.06); }
 .sh-btn-ghost { background: none; border-color: transparent; color: var(--ink-muted); }
 .sh-btn-danger { background: none; border-color: var(--sev-critical); color: var(--sev-critical); }
-.sh-btn-lg { height: var(--size-touch); padding: 0 var(--space-6); font-size: 16px; border-radius: var(--radius-md); }
+/* Field size: 48px minimum touch target, 17px label (field body-text rule). height:auto + min-height lets long Kannada labels wrap instead of overflowing. */
+.sh-btn-lg { height: auto; min-height: var(--size-touch); padding: var(--space-2) var(--space-6); font-size: 17px; border-radius: var(--radius-md); }
 .sh-btn[disabled] { opacity: .45; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .sh-btn { transition: none; } }
 .sh-kbd { font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 5px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: var(--radius-xs); color: var(--ink-muted); background: var(--bg-surface); }
 
 /* Status strip */
@@ -138,7 +140,7 @@ body { margin: 0; font-family: var(--font-sans); font-size: 14px; line-height: 2
 .sh-timer { font-family: var(--font-mono); font-size: 28px; line-height: 32px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .sh-field-wave { display: flex; align-items: center; gap: 3px; height: 40px; }
 .sh-field-wave i { display: block; width: 4px; border-radius: 2px; background: var(--sev-critical); }
-.sh-sync { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: var(--bg-surface); font-size: 15px; font-weight: 500; color: var(--ink); }
+.sh-sync { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: var(--space-1) 14px; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: var(--bg-surface); font-family: inherit; font-size: 15px; font-weight: 500; color: var(--ink); }
 .sh-sync i { width: 8px; height: 8px; border-radius: 50%; }
 .sh-sync-queued i { background: var(--ink-faint); }
 .sh-sync-sending i { background: var(--saffron); box-shadow: 0 0 0 3px var(--saffron-soft); }
