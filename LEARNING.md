@@ -1,6 +1,6 @@
 # Learning log
 
-**Current step:** 2.2
+**Current step:** 2.3
 
 One entry per step (use `/note` in Claude Code). Keep each under 8 lines. This becomes interview prep and blog material.
 
@@ -19,6 +19,11 @@ One entry per step (use `/note` in Claude Code). Keep each under 8 lines. This b
 | sarvam-105b with one tool | 1.05 s | returned tool_calls get_weather({"city":"Bengaluru"}) |
 
 ## Entries
+### 2026-11-30 · Step 2.2 — generated API types
+- **What it does:** `pnpm gen:api` = a Python script writes FastAPI's OpenAPI JSON (placeholder env vars, so no database or secrets needed), then `openapi-typescript` turns it into `packages/api-types/src/schema.d.ts`. A type-level contract test in `apps/field` fails `pnpm typecheck` if a field the app reads is renamed or retyped.
+- **Gotcha:** `openapi-typescript` crashed (`ts.factory` is undefined) under TypeScript 7, because the new native compiler has no JS compiler API; the types package is pinned to TypeScript 5 while the apps stay on 7. Also, Pydantic output fields with defaults came out optional (`transcript_en?:`) until `json_schema_serialization_defaults_required=True` on `ReportOut`.
+- **Interview line:** Pydantic is the single source of truth for the API shape; renaming a field breaks the frontend build, not a worker's phone.
+
 ### 2026-11-30 · Step 2.1 — Vite + React + Tailwind v4 + design tokens
 - **What it does:** `apps/field` (React 18, Vite) imports one CSS file from `@sahayak/ui`; `Button` and `SyncBadge` live in the shared package as plain TypeScript source (no build step); tokens flow `tokens.json` → `gen_tokens.py` → `tokens.css` → Tailwind utilities, and `<html data-theme="light">` picks the Field theme.
 - **Gotcha:** `gen_tokens.py` crashed on Windows (it read `tokens.json` with the cp1252 default encoding), and I first hid the crash by discarding output, which made it look "in sync". Always read the exit code. Also, `--saffron-soft`/`-line` tints are separate literals, so changing `--saffron` alone leaves them orange.

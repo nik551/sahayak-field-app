@@ -15,6 +15,7 @@ Status: early. The backend foundation is built and tested; the two frontends and
 - Real Bengaluru data loaded by repeatable scripts: 225 wards, 200 flood-prone points, and grievances replayed as reports
 - Ward lookup from GPS coordinates through a GiST-indexed spatial query (`GET /wards/lookup`)
 - 33 tests against a real PostGIS database; Ruff and strict mypy on the app
+- One typed contract: `pnpm gen:api` turns the Pydantic models into TypeScript types, and a contract test fails the frontend build if the backend renames a field it uses
 - Design system (`design-system/`) and shared tokens/Tailwind theme (`packages/ui`) specified for the apps
 
 ## Roadmap
@@ -73,7 +74,7 @@ backend/           Python 3.12, FastAPI, SQLAlchemy 2 (async), GeoAlchemy2, Alem
   scripts/         ingest (wards, hazards, grievances), seed_users, SQL practice queries
   tests/           pytest, real PostGIS
 packages/ui/       design tokens, Tailwind theme, shared components
-packages/api-types/ TypeScript types generated from the OpenAPI schema (planned)
+packages/api-types/ TypeScript types generated from the backend's OpenAPI schema (pnpm gen:api)
 design-system/     brand book and an HTML preview of every component
 docs/              plan, build guide, rules, workflow
 ```
