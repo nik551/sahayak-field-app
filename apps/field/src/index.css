@@ -1,0 +1,5 @@
+@import "@sahayak/ui/styles/theme.css";
+
+/* Tailwind only scans this app's own folder. The shared components use utility classes too
+   (e.g. cursor-pointer, before:absolute), so tell it to scan packages/ui as well. */
+@source "../../../packages/ui/src";
