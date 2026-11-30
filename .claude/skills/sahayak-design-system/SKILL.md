@@ -39,6 +39,6 @@ When building a React version: open the preview, list every state shown, reprodu
 - No hex/rgb or Tailwind palette colours in app code. Tokens only.
 - One saffron action per view; saffron = live, selected, primary.
 - Colour + glyph for status (`!` `→` `✓`). Mono tabular figures for numbers, times, IDs, coordinates.
-- UI copy comes from the i18n catalogue in the selected language (English default); transcripts show native text first, English translation below in `text-muted`.
+- UI copy comes from the i18n catalogue in the selected language (English default; Kannada, Hindi, Malayalam); transcripts show native text first, English translation below in `text-muted`.
 - Lines, not shadows, for structure. Short ease-out motion; respect reduced motion.
 - Focus ring on everything interactive; every panel has empty/loading/error states.

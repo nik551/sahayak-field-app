@@ -4,7 +4,7 @@ Targets come from `docs/plan.md`. Record real measurements only, with the date a
 
 | Metric | Target | Baseline (date) | Now (date) | How measured |
 | --- | --- | --- | --- | --- |
-| Field app initial JS | < 120 KB gz | 47 KB (2026-11-30, step 2.1: React 18, 3 components, 3-language i18n; CSS 6 KB gz) | | `gzip -c` on `vite build` output; switch to size-limit before 2.5 |
+| Field app initial JS | < 120 KB gz | 52 KB (2026-11-30, step 2.3: + record screen, lucide icons; CSS 6 KB gz). Was 47 KB at step 2.1. | | `gzip -c` on `vite build` output; switch to size-limit before 2.5 |
 | Console initial JS (before map) | < 200 KB gz | | | size-limit |
 | Field app TTI (Slow 3G, 4× CPU) | < 5 s | | | Lighthouse |
 | Report saved offline | < 200 ms | | | Playwright |

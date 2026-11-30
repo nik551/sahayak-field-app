@@ -1,6 +1,6 @@
 # Learning log
 
-**Current step:** 2.3
+**Current step:** 2.4
 
 One entry per step (use `/note` in Claude Code). Keep each under 8 lines. This becomes interview prep and blog material.
 
@@ -19,6 +19,14 @@ One entry per step (use `/note` in Claude Code). Keep each under 8 lines. This b
 | sarvam-105b with one tool | 1.05 s | returned tool_calls get_weather({"city":"Bengaluru"}) |
 
 ## Entries
+### 2026-11-30 · Step 2.3 — recording audio, GPS and photos
+- **What it does:** hold the disc to record Opus/WebM at ~16 kbps with a live timer and waveform; slide left or press Escape to cancel; Space/Enter toggles for keyboard users. GPS is requested only after recording starts, never blocks saving, and may be null. "Add photo" is `<input type=file capture=environment>`. The clip plays back from a Blob URL.
+- **Gotcha:** the finger can lift before the permission prompt is answered; `start()` is still awaiting `getUserMedia` while `stop()` runs, so the hook keeps an `aborted` flag and releases a stream that arrives late (otherwise the mic stays on with nobody recording). Also: `.stop()` on every track is what turns the browser's mic light off, jsdom has no MediaRecorder/GPS so tests use fakes, and fakes cannot prove a real microphone works.
+- **Malayalam added** after the laptop test: one code in `LANGUAGES`, its name in its own script, one full catalogue; TypeScript and the catalogue tests enforce the rest. Sarvam's Saaras supports `ml-IN`, so the same language can later be the recording language. Needs `@fontsource/noto-sans-malayalam` in step 2.5 and a native-speaker review of the first-pass strings.
+- **Laptop check passed:** 3 s clip, 8 KB, audio/webm;codecs=opus, plays back, GPS fix with ±111 m (Wi-Fi location).
+- **Pending:** real-phone check (Android Chrome codec, long-press behaviour, camera capture, GPS accuracy) is deferred to step 2.5, when the phone setup is needed for the PWA install anyway. The microphone works on `http://localhost` on the laptop because localhost counts as a secure context.
+- **Interview line:** Recording is a small state machine (idle, requesting, recording) with a release path for every exit: tap too short, cancel, denied permission, release mid-prompt, unmount.
+
 ### 2026-11-30 · Step 2.2 — generated API types
 - **What it does:** `pnpm gen:api` = a Python script writes FastAPI's OpenAPI JSON (placeholder env vars, so no database or secrets needed), then `openapi-typescript` turns it into `packages/api-types/src/schema.d.ts`. A type-level contract test in `apps/field` fails `pnpm typecheck` if a field the app reads is renamed or retyped.
 - **Gotcha:** `openapi-typescript` crashed (`ts.factory` is undefined) under TypeScript 7, because the new native compiler has no JS compiler API; the types package is pinned to TypeScript 5 while the apps stay on 7. Also, Pydantic output fields with defaults came out optional (`transcript_en?:`) until `json_schema_serialization_defaults_required=True` on `ReportOut`.

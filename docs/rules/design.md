@@ -5,7 +5,7 @@
 - Saffron means live, selected or the main action. At most one saffron (primary) button per view.
 - Status always pairs colour with a glyph or word: `!` open, `→` assigned, `✓` resolved. Never colour alone.
 - Numbers, times, IDs and coordinates use the mono font with tabular figures (`font-mono tabular-nums` or `sh-mono`).
-- UI copy follows the user's selected language (English default, Kannada, Hindi). Every string comes from the message catalogue (`apps/*/src/i18n`), never inline, and every language has every key. Language names are always written in their own script.
+- UI copy follows the user's selected language (English default, Kannada, Hindi, Malayalam). Every string comes from the message catalogue (`apps/*/src/i18n`), never inline, and every language has every key. Language names are always written in their own script.
 - Transcripts keep the speaker's native text first and full size, with the English translation underneath in `text-muted`. Never show only the translation of a transcript.
 - Console = Control room (dark, default). Field app = `<html data-theme="light">`.
 - Console is dense and keyboard-first: every list is navigable with `j`/`k`, `/` opens the command bar, Esc closes.
