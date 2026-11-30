@@ -3,6 +3,7 @@
   "private": true,
   "packageManager": "pnpm@12.4.2",
   "scripts": {
+    "gen:api": "uv run --directory backend python -m scripts.export_openapi && pnpm --filter @sahayak/api-types generate",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck"
   }
