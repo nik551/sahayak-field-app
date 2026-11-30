@@ -30,3 +30,9 @@ playwright-report/
 .idea/
 # scratch experiments
 scratch/
+
+# third-party reference screenshots (not ours to redistribute); references/README.md stays tracked
+references/**/*.png
+references/**/*.jpg
+references/**/*.jpeg
+references/**/*.webp
