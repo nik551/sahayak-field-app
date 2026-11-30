@@ -55,7 +55,9 @@ class ReportCreate(BaseModel):
 class ReportOut(BaseModel):
     """What the API returns. Built from a database row via `from_attributes`."""
 
-    model_config = ConfigDict(from_attributes=True)
+    # The server always sends every field (null when empty). Without this, the generated TypeScript marks
+    # defaulted fields as optional (`transcript_en?: ...`), which would force pointless undefined checks.
+    model_config = ConfigDict(from_attributes=True, json_schema_serialization_defaults_required=True)
 
     id: UUID
     source: ReportSource
