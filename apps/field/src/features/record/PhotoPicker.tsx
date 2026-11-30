@@ -1,6 +1,8 @@
 import { Button } from "@sahayak/ui";
 import { Camera } from "lucide-react";
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useRef, type ChangeEvent } from "react";
+
+import { useObjectUrl } from "../../hooks/useObjectUrl";
 
 interface PhotoPickerProps {
   photo: File | null;
@@ -14,18 +16,7 @@ interface PhotoPickerProps {
 /** "Add photo": on a phone the file input opens the rear camera; on a laptop it opens a file picker. */
 export function PhotoPicker({ photo, onChange, addLabel, removeLabel, altText }: PhotoPickerProps) {
   const input = useRef<HTMLInputElement>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-
-  // An object URL holds the photo in memory until it is revoked, so revoke when the photo changes or goes away.
-  useEffect(() => {
-    if (!photo) {
-      setPreviewUrl(null);
-      return;
-    }
-    const url = URL.createObjectURL(photo);
-    setPreviewUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [photo]);
+  const previewUrl = useObjectUrl(photo);
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     onChange(event.target.files?.[0] ?? null);

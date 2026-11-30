@@ -1,6 +1,6 @@
 # Learning log
 
-**Current step:** 2.4
+**Current step:** 2.5
 
 One entry per step (use `/note` in Claude Code). Keep each under 8 lines. This becomes interview prep and blog material.
 
@@ -19,6 +19,13 @@ One entry per step (use `/note` in Claude Code). Keep each under 8 lines. This b
 | sarvam-105b with one tool | 1.05 s | returned tool_calls get_weather({"city":"Bengaluru"}) |
 
 ## Entries
+### 2026-11-30 · Step 2.4 — IndexedDB queue with Dexie
+- **What it does:** releasing the record button writes a report to IndexedDB first (UUIDv4 from `crypto.randomUUID()`, audio Blob, optional photo Blob, language, status `queued`), before waiting for GPS or any network. GPS is added afterwards with its own `locationStatus` (pending / found / unavailable). The list uses `useLiveQuery`, so the screen updates by itself when the database changes. "Saved on phone · N" is only shown for rows that are really stored.
+- **Gotcha:** jsdom swaps in its own `Blob`, which fake-indexeddb cannot clone (reads back as `{}`, `size` undefined); the test setup uses Node's `Blob`/`File`. Fake timers also hang IndexedDB (it needs the real `setTimeout`/`setImmediate`), so tests fake only `setInterval` and `Date`. A bare `null` location cannot mean both "still looking" and "failed", so it needs its own status. Dexie plus its React hooks cost about 34 KB gzipped.
+- **Also handled:** `navigator.storage.persist()` so the browser does not evict unsent reports; a visible message (and a disabled button) when IndexedDB is blocked; a message when the write fails (for example no space) so the app never claims it kept a report it did not.
+- **Check, honestly:** "record, reload, still there" is proved by a test that unmounts and remounts the app. A true airplane-mode reload of the page itself needs a service worker (step 2.5); until then, recording offline works, but reloading the page needs the dev server.
+- **Interview line:** Offline-first means the local database is the source of truth: the UI reads from it, the network only ever copies from it.
+
 ### 2026-11-30 · Step 2.3 — recording audio, GPS and photos
 - **What it does:** hold the disc to record Opus/WebM at ~16 kbps with a live timer and waveform; slide left or press Escape to cancel; Space/Enter toggles for keyboard users. GPS is requested only after recording starts, never blocks saving, and may be null. "Add photo" is `<input type=file capture=environment>`. The clip plays back from a Blob URL.
 - **Gotcha:** the finger can lift before the permission prompt is answered; `start()` is still awaiting `getUserMedia` while `stop()` runs, so the hook keeps an `aborted` flag and releases a stream that arrives late (otherwise the mic stays on with nobody recording). Also: `.stop()` on every track is what turns the browser's mic light off, jsdom has no MediaRecorder/GPS so tests use fakes, and fakes cannot prove a real microphone works.

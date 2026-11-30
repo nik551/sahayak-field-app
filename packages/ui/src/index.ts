@@ -6,5 +6,7 @@ export { CANCEL_DISTANCE_PX, RecordButton } from "./components/RecordButton/Reco
 export type { RecordButtonProps } from "./components/RecordButton/RecordButton";
 export { Waveform } from "./components/Waveform/Waveform";
 export type { WaveformProps } from "./components/Waveform/Waveform";
+export { Outbox } from "./components/Outbox/Outbox";
+export type { OutboxItem, OutboxProps } from "./components/Outbox/Outbox";
 export { SyncBadge } from "./components/SyncBadge/SyncBadge";
 export type { SyncBadgeProps, SyncState } from "./components/SyncBadge/SyncBadge";
