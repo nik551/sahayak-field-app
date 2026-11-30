@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-tokens = json.loads((ROOT / "tokens.json").read_text())
+tokens = json.loads((ROOT / "tokens.json").read_text(encoding="utf-8"))  # explicit: Windows defaults to cp1252
 themes = [t["id"] for t in tokens["color"]["themes"]]
 first, others = themes[0], themes[1:]
 
@@ -46,5 +46,5 @@ for group in tokens["type"]["groups"]:
             decl.append("text-transform: uppercase")
         out.append(f'.text-{s["name"]} {{ ' + "; ".join(decl) + "; }")
 
-(ROOT / "src/styles/tokens.css").write_text("\n".join(out) + "\n")
+(ROOT / "src/styles/tokens.css").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 print("wrote", ROOT / "src/styles/tokens.css")
