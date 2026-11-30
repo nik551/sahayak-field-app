@@ -1,6 +1,6 @@
 # Learning log
 
-**Current step:** 2.1
+**Current step:** 2.2
 
 One entry per step (use `/note` in Claude Code). Keep each under 8 lines. This becomes interview prep and blog material.
 
@@ -19,8 +19,16 @@ One entry per step (use `/note` in Claude Code). Keep each under 8 lines. This b
 | sarvam-105b with one tool | 1.05 s | returned tool_calls get_weather({"city":"Bengaluru"}) |
 
 ## Entries
+### 2026-11-30 · Step 2.1 — Vite + React + Tailwind v4 + design tokens
+- **What it does:** `apps/field` (React 18, Vite) imports one CSS file from `@sahayak/ui`; `Button` and `SyncBadge` live in the shared package as plain TypeScript source (no build step); tokens flow `tokens.json` → `gen_tokens.py` → `tokens.css` → Tailwind utilities, and `<html data-theme="light">` picks the Field theme.
+- **Gotcha:** `gen_tokens.py` crashed on Windows (it read `tokens.json` with the cp1252 default encoding), and I first hid the crash by discarding output, which made it look "in sync". Always read the exit code. Also, `--saffron-soft`/`-line` tints are separate literals, so changing `--saffron` alone leaves them orange.
+- **Gotcha 2 (found in review):** Tailwind v4 only scans the app's own folder, so utility classes used inside `packages/ui` (`min-h-12`, `cursor-pointer`) were silently missing from the built CSS until I added `@source "../../../packages/ui/src"`. Also import `components.css` with `layer(components)` or its unlayered rules beat every Tailwind utility passed in via `className`.
+- **Gotcha 3:** a `role="status"` live region must not be unmounted when the state changes; swapping it for a `<button>` on "failed" meant the most important message was never announced.
+- **Localisation (decision change):** the UI is English by default with a Kannada/Hindi switch (saved in localStorage, sets `<html lang>`). A tiny typed catalogue (`apps/field/src/i18n`) with English as the source of truth means TypeScript refuses to compile if a language misses a key; a test also checks `{placeholders}` match. No i18n library for three languages. Translations are first-pass and need a native-speaker review.
+- **Interview line:** The shared UI package ships source, so there is no build step to keep in sync; every colour is a token, so a retheme is one JSON edit plus one generator run; and a missing translation is a compile error, not a blank label in production.
+
 ### 2026-11-30 · Step 1.8 — tests + CI
-- **What it does:** 33 pytest tests (login, roles, ward lookup, token security) against a real throwaway Postgres whose schema comes from the real Alembic migrations; GitHub Actions runs Ruff, mypy (strict on app/) and pytest with a PostGIS service.
+- **What it does:** 33 pytest tests (login, roles, ward lookup, token security) against a real throwaway Postgres whose schema comes from the real Alembic migrations; Ruff and mypy (strict on app/) run alongside. CI was written then removed for now, so the checks run locally.
 - **Gotcha:** async test fixtures can't share the app's engine across event loops, so tests override `get_session` with a per-test NullPool engine. My "swapped lat/lon gives 422" assumption was wrong: 77.59 is a legal latitude, so it's a 404.
 - **Interview line:** Tests build their schema with `alembic upgrade head`, so a broken migration fails CI, not production.
 

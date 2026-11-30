@@ -14,7 +14,7 @@ This system covers three surfaces that share one set of tokens:
 
 1. **The map is the interface.** It fills the screen. Panels dock to its edges as solid sheets with hairline borders; only things that genuinely float (command bar, counters, replay bar) get a shadow.
 2. **Colour means something, or it isn't there.** Chrome is grey. Saffron means live, selected or the main action. Severity and status colours always come with a glyph, so the console still works in greyscale and for colour-blind supervisors.
-3. **Speak the worker's language.** Native-language text is shown first and full size; the English translation sits under it, never instead of it. Labels in the field app are written in Kannada and Hindi first, not translated as an afterthought.
+3. **Speak the worker's language.** The field app opens in English and a language switch (each language written in its own script) changes every label to Kannada or Hindi, saved on the phone. Labels are translated properly, not machine-pasted. What a worker said is different: a transcript shows their native text first and full size, with the English translation under it, never instead of it.
 4. **Be honest about the network.** Every report shows where it is: saved on the phone, sending, sent, or failed. Offline is a normal state, not an error.
 5. **Show the machine's work.** When AI parses a question or runs a task, the result appears as editable chips or visible steps, with the model name and timing. Nothing is applied silently.
 
